@@ -7,6 +7,9 @@ The form should show how user input can be read, validated and stored in a SQL d
 
 As a first step we need a connection to the sql database. The best way in PHP 7.x is to use the function mysqli. This function can be used both OOP (object oriented) or procedural. In this example, mysqli is used only used procedurally. For the connection we need the address of the database, username, password and the name of the database. The connection is stored in the variable $link. For all actions (select, insert, ...) the variable $ link must be used. 
 
-`<?php 
-$link = mysqli_connect("localhost", "username", "password", ""database_name); 
-?>`
+```
+<?php 
+  $link = mysqli_connect("localhost", "username", "password", "database_name"); 
+?>
+```
+More information: [https://www.php.net/manual/en/mysqli.quickstart.connections.php](https://www.php.net/manual/en/mysqli.quickstart.connections.php)
