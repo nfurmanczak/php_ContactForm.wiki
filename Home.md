@@ -41,3 +41,39 @@ else {
     echo "Error: " . $insert . "<br>" . mysqli_error($link);
 }
 ```
+
+### Display the content from a SQL query into a HTML table 
+
+To read a database you only need a select query. However, the content must then be output via a loop (while or for). Additionally HTML formatting has to be added. 
+
+First we read the content from the database with a select query: 
+
+```
+$link = mysqli_connect("localhost", "user", "password", "database");
+$select = mysqli_query($link, "select fname, lname, age from person");
+```
+
+```
+<table class="table table-sm">
+<thead>
+    <tr>
+        <th>Firstname</th>
+        <th>Lastname</th>
+        <th>Age</th>
+     </tr>
+</thead>
+    <?php
+        if (mysqli_num_rows($select) > 0) {
+                while ($row = mysqli_fetch_assoc($select)) {
+    ?>
+        <tr>
+            <td> <?php echo $row["fname"]; ?> </td>
+            <td> <?php echo $row["lname"]; ?> </td>
+            <td> <?php echo $row["age"]; ?> </td>
+        </tr>
+    <?php
+        }
+    }
+    ?>
+```
+
